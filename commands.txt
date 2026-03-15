@@ -1,0 +1,19 @@
+docker build -t ecs-server .
+docker build -t kv-server .
+
+docker run -p 6000:6000 ecs -a 0.0.0.0 -p 6000
+
+docker build -t kvserver .
+docker run -p 6001:6001 kvserver -a 0.0.0.0 -p 6001 -b host.docker.internal:6000
+docker run -p 6002:6002 kvserver -a 0.0.0.0 -p 6002 -b host.docker.internal:6000
+docker run -p 6003:6003 kvserver -a 0.0.0.0 -p 6003 -b host.docker.internal:6000
+docker run -p 6004:6004 kvserver -a 0.0.0.0 -p 6004 -b host.docker.internal:6000
+docker run -p 6005:6005 kvserver -a 0.0.0.0 -p 6005 -b host.docker.internal:6000
+
+docker login gitlab.lrz.de:5005
+
+docker tag ecs-server gitlab.lrz.de:5005/cdb-23/gr5/ms4/ecs-server
+docker push gitlab.lrz.de:5005/cdb-23/gr5/ms4/ecs-server
+
+
+

@@ -1,0 +1,6 @@
+.idea
+target
+cloudDatabases.iml
+echoClient.log
+*.log
+/.mvn

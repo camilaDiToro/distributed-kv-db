@@ -1,0 +1,5 @@
+*/.idea
+target
+store
+echo.log
+/.mvn

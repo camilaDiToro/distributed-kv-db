@@ -1,0 +1,7 @@
+mvn -N wrapper:wrapper
+docker build --tag java-docker .
+docker build --tag client .
+docker run -it java-docker
+
+docker build -t gitlab.lrz.de:5005/cdb-23/gr5/ms1/client .
+docker push gitlab.lrz.de:5005/cdb-23/gr5/ms1/client
